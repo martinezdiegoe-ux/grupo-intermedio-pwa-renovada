@@ -57,26 +57,75 @@ function validDate(date, title) {
   assert.ok(Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date, `Fecha inválida: ${title} (${date})`);
 }
 
-function loadEntries(file, expression) {
-  const node = { append() {}, replaceChildren() {}, addEventListener() {} };
-  const document = { getElementById: () => node, createElement: () => node };
-  return vm.runInNewContext(read(file) + '\n' + expression, { document, TextEncoder });
+function loadEntries(file, expression, { search = '', fixtures = '' } = {}) {
+  class Element {
+    children = [];
+    value = '';
+    append(...children) { this.children.push(...children); }
+    replaceChildren(...children) { this.children = children; }
+    addEventListener() {}
+    get childElementCount() { return this.children.length; }
+  }
+  const elements = new Map();
+  const document = {
+    getElementById(id) {
+      if (!elements.has(id)) elements.set(id, new Element());
+      return elements.get(id);
+    },
+    createElement: () => new Element()
+  };
+  const source = [read('js/agenda-comunicados-data.js'), fixtures, read(file), expression].join('\n');
+  return vm.runInNewContext(source, { document, TextEncoder, URLSearchParams, location: { search } });
 }
 
 test('la agenda y los avisos tienen fechas válidas', () => {
   const events = loadEntries('js/cronograma.js', 'events');
+  const ids = new Set();
   for (const event of events) {
     validDate(event.fecha, event.titulo);
     assert.match(event.hora, /^(?:[01]\d|2[0-3]):[0-5]\d$/, event.titulo);
     if (event.mapUrl) assert.ok(['http:', 'https:'].includes(new URL(event.mapUrl).protocol), event.titulo);
+    if (event.id != null) {
+      assert.match(event.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, event.titulo);
+      assert.ok(!ids.has(event.id), `ID de actividad duplicado: ${event.id}`);
+      ids.add(event.id);
+    }
   }
   for (const notice of loadEntries('js/comunicados.js', 'items')) {
     validDate(notice.fecha, notice.texto);
+    if (notice.actividad != null) assert.ok(ids.has(notice.actividad), notice.texto);
     if (notice.hasta != null) {
       validDate(notice.hasta, notice.texto);
       assert.ok(notice.hasta >= notice.fecha, notice.texto);
     }
   }
+});
+
+test('un comunicado y su actividad se enlazan en ambos sentidos en el historial', () => {
+  const options = {
+    search: '?actividad=encuentro-prueba',
+    fixtures: `
+      actividadesArchivadas.push({ id: 'encuentro-prueba', fecha: '2000-01-10', hora: '19:00', titulo: 'Encuentro' });
+      comunicadosArchivados.push({ actividad: 'encuentro-prueba', fecha: '2000-01-09', texto: 'Aviso del encuentro' });
+      comunicados.push({ actividad: 'encuentro-prueba', fecha: '9999-01-01', texto: 'Aviso futuro' });
+    `
+  };
+  const agenda = loadEntries('js/cronograma.js', `({
+    cards: $('agenda-historial').children, open: $('historial').open,
+    allHidden: $('agenda-completa').hidden
+  })`, options);
+  assert.equal(agenda.cards.length, 1);
+  assert.equal(agenda.cards[0].children.at(-1).children[0].href, 'comunicados.html?actividad=encuentro-prueba');
+  assert.equal(agenda.open, true);
+  assert.equal(agenda.allHidden, false);
+
+  const notices = loadEntries('js/comunicados.js', `({
+    cards: $('comunicados-historial').children, current: $('chat').children.length, open: $('historial').open
+  })`, options);
+  assert.equal(notices.cards.length, 1);
+  assert.equal(notices.cards[0].children.at(-1).href, 'cronograma.html?actividad=encuentro-prueba');
+  assert.equal(notices.current, 0);
+  assert.equal(notices.open, true);
 });
 
 test('el calendario conserva la hora argentina y los caracteres del encuentro', () => {

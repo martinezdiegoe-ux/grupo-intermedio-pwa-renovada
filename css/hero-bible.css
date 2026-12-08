@@ -15,6 +15,20 @@
   pointer-events: none;
 }
 
+:root:not([data-theme="dark"]) .hero {
+  background: radial-gradient(ellipse at 80% 25%, #e9e1fa, #f6f2fc 58%, #fdfbff);
+  color: var(--ink);
+}
+
+:root:not([data-theme="dark"]) .hero h1 em { color: #5b42a0; }
+:root:not([data-theme="dark"]) .hero-content > p { color: #4f5a73; }
+:root:not([data-theme="dark"]) .hero-glow { opacity: .12; }
+:root:not([data-theme="dark"]) .hero::after { border-color: #b9a7de; }
+:root:not([data-theme="dark"]) .hero::before {
+  opacity: .43;
+  mask-image: radial-gradient(ellipse closest-side, #000 60%, transparent 100%);
+}
+
 @media (max-width: 850px) {
   .hero { min-height: 340px; padding: 40px 6% 45px; }
   .hero-content { max-width: 400px; }

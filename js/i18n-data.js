@@ -1,5 +1,12 @@
 window.VOZ_TRANSLATIONS = {
   "pt": {
+    "Ver novedades": "Ver novidades",
+    "Ver cronograma": "Ver cronograma",
+    "Ver cronograma completo": "Ver cronograma completo",
+    "Ver todos los comunicados": "Ver todos os comunicados",
+    "Ver comunicados de la actividad": "Ver comunicados da atividade",
+    "Ver actividad en el cronograma": "Ver atividade no cronograma",
+    "Consultá las fechas, horarios y lugares de las actividades juveniles.": "Consulte datas, horários e locais das atividades juvenis.",
     "Leé la Palabra.": "Leia a Palavra.",
     "Meditación destacada": "Meditação em destaque",
     "🕊️ Meditación destacada": "🕊️ Meditação em destaque",
@@ -560,6 +567,13 @@ window.VOZ_TRANSLATIONS = {
     "III. La Enseñanza y el Bautismo (Mateo 28:19b-20a) \"...bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo; enseñándoles que guarden todas las cosas que os he mandado...\" Explicación del versículo: Bautizándolos: El bautismo es una señal externa de la fe interna. Es un acto de obediencia que simboliza la identificación del creyente con la muerte, sepultura y resurrección de Cristo. Enseñándoles: La enseñanza es fundamental en el discipulado. No solo debemos predicar el Evangelio, sino también enseñar a los nuevos creyentes a obedecer todo lo que Jesús nos ha mandado. Que guarden todas las cosas: No es suficiente conocer la Palabra de Dios; es necesario obedecerla. La verdadera fe se manifiesta en la obediencia a las enseñanzas de Cristo. Aplicación: La iglesia debe ser un lugar donde se enseñe y se discipule a los creyentes, ayudándoles a crecer en su fe y a vivir de acuerdo con las enseñanzas de la palabra de Dios. Cada creyente también tiene la responsabilidad de enseñar y guiar a otros en el camino de la fe.": "III. O Ensino e o Batismo (Mateus 28:19b-20a) \"...batizando-os em nome do Pai, e do Filho, e do Espírito Santo, ensinando-os a observar todas as coisas que eu vos ordenei...\" Explicação do versículo: Batizando-os: O batismo é um sinal externo de fé interna. É um ato de obediência que simboliza a identificação do crente com a morte, sepultamento e ressurreição de Cristo. Ensinando-os: Ensinar é fundamental no discipulado. Não devemos apenas pregar o Evangelho, mas também ensinar os novos crentes a obedecer a tudo o que Jesus nos ordenou. Observem todas as coisas: não basta conhecer a Palavra de Deus; é necessário obedecê-lo. A verdadeira fé se manifesta na obediência aos ensinamentos de Cristo. Aplicação: A igreja deve ser um lugar onde os crentes são ensinados e discipulados, ajudando-os a crescer na fé e a viver de acordo com os ensinamentos da palavra de Deus. Cada crente também tem a responsabilidade de ensinar e guiar outros no caminho da fé."
   },
   "it": {
+    "Ver novedades": "Vedi le novità",
+    "Ver cronograma": "Vedi il programma",
+    "Ver cronograma completo": "Vedi il programma completo",
+    "Ver todos los comunicados": "Vedi tutti gli avvisi",
+    "Ver comunicados de la actividad": "Vedi gli avvisi dell’attività",
+    "Ver actividad en el cronograma": "Vedi l’attività nel programma",
+    "Consultá las fechas, horarios y lugares de las actividades juveniles.": "Consulta date, orari e luoghi delle attività giovanili.",
     "Leé la Palabra.": "Leggi la Parola.",
     "Meditación destacada": "Meditazione in evidenza",
     "🕊️ Meditación destacada": "🕊️ Meditazione in evidenza",
@@ -1120,6 +1134,13 @@ window.VOZ_TRANSLATIONS = {
     "III. La Enseñanza y el Bautismo (Mateo 28:19b-20a) \"...bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo; enseñándoles que guarden todas las cosas que os he mandado...\" Explicación del versículo: Bautizándolos: El bautismo es una señal externa de la fe interna. Es un acto de obediencia que simboliza la identificación del creyente con la muerte, sepultura y resurrección de Cristo. Enseñándoles: La enseñanza es fundamental en el discipulado. No solo debemos predicar el Evangelio, sino también enseñar a los nuevos creyentes a obedecer todo lo que Jesús nos ha mandado. Que guarden todas las cosas: No es suficiente conocer la Palabra de Dios; es necesario obedecerla. La verdadera fe se manifiesta en la obediencia a las enseñanzas de Cristo. Aplicación: La iglesia debe ser un lugar donde se enseñe y se discipule a los creyentes, ayudándoles a crecer en su fe y a vivir de acuerdo con las enseñanzas de la palabra de Dios. Cada creyente también tiene la responsabilidad de enseñar y guiar a otros en el camino de la fe.": "III. L'Insegnamento e il Battesimo (Matteo 28:19b-20a) \"...battezzandoli nel nome del Padre e del Figlio e dello Spirito Santo, insegnando loro ad osservare tutte le cose che vi ho comandato...\" Spiegazione del versetto: Battezzandoli: Il battesimo è un segno esterno di fede interiore. È un atto di obbedienza che simboleggia l'identificazione del credente con la morte, sepoltura e risurrezione di Cristo. Insegnare loro: L'insegnamento è fondamentale nel discepolato. Dobbiamo non solo predicare il Vangelo, ma anche insegnare ai nuovi credenti a obbedire a tutto ciò che Gesù ci ha comandato. Osservino ogni cosa: non basta conoscere la Parola di Dio; è necessario obbedirgli. La vera fede si manifesta nell'obbedienza agli insegnamenti di Cristo. Applicazione: la chiesa dovrebbe essere un luogo in cui i credenti vengono istruiti e discepoli, aiutandoli a crescere nella loro fede e a vivere secondo gli insegnamenti della parola di Dio. Ogni credente ha anche la responsabilità di insegnare e guidare gli altri nel cammino della fede."
   },
   "uk": {
+    "Ver novedades": "Переглянути новини",
+    "Ver cronograma": "Переглянути розклад",
+    "Ver cronograma completo": "Переглянути повний розклад",
+    "Ver todos los comunicados": "Переглянути всі оголошення",
+    "Ver comunicados de la actividad": "Переглянути оголошення про захід",
+    "Ver actividad en el cronograma": "Переглянути захід у розкладі",
+    "Consultá las fechas, horarios y lugares de las actividades juveniles.": "Перегляньте дати, час і місця молодіжних заходів.",
     "Leé la Palabra.": "Читайте Слово.",
     "Meditación destacada": "Вибрана медитація",
     "🕊️ Meditación destacada": "🕊️ Вибрана медитація",

@@ -1,13 +1,9 @@
-// Agregar comunicados con fecha ISO, filial y, si corresponde, fecha de vencimiento `hasta`.
-const comunicados=[];
-const archivo=[
- {fecha:'2026-02-21',filial:'',texto:'Este sábado nos reunimos a las 18:30 hs. ¡No faltes!'},
- {fecha:'2026-02-21',filial:'',texto:'Recordamos traer Biblia e Himnario para la próxima reunión.'},
- {fecha:'2026-02-22',filial:'',texto:'El grupo intermedio participará del culto especial el domingo; confirmar asistencia con Gabriel Salazar.'},
- {fecha:'2026-02-27',filial:'',texto:'El viernes 27/02 se realizará una juntada; confirmar asistencia con Matías Rosales.'}
-];
-const items=[...comunicados,...archivo].sort((a,b)=>b.fecha.localeCompare(a.fecha));
+const items=[...comunicados,...comunicadosArchivados].sort((a,b)=>b.fecha.localeCompare(a.fecha));
 const $=id=>document.getElementById(id), filial=$('comunicados-filial');
+const activityId = new URLSearchParams(location.search).get('actividad');
+const agendaIds = new Set([...proximos, ...actividadesArchivadas].map(event => event.id).filter(Boolean));
+$('todos-comunicados').hidden = !activityId;
+if (activityId) $('historial').open = true;
 [...new Set(items.map(x=>x.filial).filter(Boolean))].sort().forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;filial.append(o)});
 function noticeCard(item) {
   const card = document.createElement('article');
@@ -21,6 +17,13 @@ function noticeCard(item) {
   const body = document.createElement('p');
   body.textContent = item.texto;
   card.append(overline, body);
+  if (agendaIds.has(item.actividad)) {
+    const link = document.createElement('a');
+    link.className = 'action-link';
+    link.href = 'cronograma.html?actividad=' + encodeURIComponent(item.actividad);
+    link.textContent = 'Ver actividad en el cronograma';
+    card.append(link);
+  }
   return card;
 }
 
@@ -28,9 +31,10 @@ function render() {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
   const from = $('comunicados-desde').value;
   const to = $('comunicados-hasta').value;
-  const isCurrent = item => !archivo.includes(item) && (!item.hasta || item.hasta >= today);
+  const isCurrent = item => !comunicadosArchivados.includes(item) && (!item.hasta || item.hasta >= today);
   const published = items.filter(item => item.fecha <= today);
   const matches = published.filter(item =>
+    (!activityId || item.actividad === activityId) &&
     (!filial.value || item.filial === filial.value || !item.filial) &&
     (!from || item.fecha >= from) && (!to || item.fecha <= to));
   const current = matches.filter(isCurrent);

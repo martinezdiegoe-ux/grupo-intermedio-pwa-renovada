@@ -1,12 +1,7 @@
-// Para la búsqueda por distancia agregar coordenadas verificadas: lat, lon. Para Maps, dirección o mapUrl.
-const proximos=[];
-const archivo=[
- {fecha:'2026-02-21',hora:'19:00',titulo:'Culto Juvenil Arroyo Leyes',comentario:'Culto de jóvenes y momento de camaradería cristiana.',filial:'Arroyo Leyes'},
- {fecha:'2026-02-27',hora:'20:00',titulo:'Noche de jóvenes',comentario:'Encuentro en el terreno de la iglesia, con juegos y palabra.',filial:''},
- {fecha:'2026-02-28',hora:'18:30',titulo:'Ensayo de alabanza',comentario:'Ensayo general del Grupo Intermedio.',filial:''}
-];
-const events=[...proximos,...archivo].sort((a,b)=>a.fecha.localeCompare(b.fecha));
+const events=[...proximos,...actividadesArchivadas].sort((a,b)=>a.fecha.localeCompare(b.fecha));
 const $=id=>document.getElementById(id),select=$('agenda-filial');let position=null, nearby=false;
+const activityId = new URLSearchParams(location.search).get('actividad');
+$('agenda-completa').hidden = !activityId;
 [...new Set(events.map(e=>e.filial).filter(Boolean))].sort().forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;select.append(o)});
 function distance(a,b,c,d){const rad=Math.PI/180,dl=(d-b)*rad,df=(c-a)*rad,z=Math.sin(df/2)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin(dl/2)**2;return 6371*2*Math.atan2(Math.sqrt(z),Math.sqrt(1-z))}
 function eventCalendar(event, now = new Date()) {
@@ -37,7 +32,7 @@ function eventCalendar(event, now = new Date()) {
   }).join('\r\n') + '\r\n';
 }
 
-function eventCard(event, includeCalendar = false) {
+function eventCard(event, includeCalendar, hasNotices) {
   const card = document.createElement('article');
   card.className = 'resource-card';
   const date = document.createElement('time');
@@ -58,6 +53,13 @@ function eventCard(event, includeCalendar = false) {
     : '');
   const actions = document.createElement('div');
   actions.className = 'button-row';
+  if (hasNotices) {
+    const link = document.createElement('a');
+    link.className = 'action-link';
+    link.href = 'comunicados.html?actividad=' + encodeURIComponent(event.id);
+    link.textContent = 'Ver comunicados de la actividad';
+    actions.append(link);
+  }
   if (map) {
     const link = document.createElement('a');
     link.className = 'action-link event-map';
@@ -90,20 +92,28 @@ function render() {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
   const from = $('agenda-desde').value;
   const to = $('agenda-hasta').value;
+  const publishedNoticeIds = new Set([...comunicados, ...comunicadosArchivados]
+    .filter(item => item.actividad && item.fecha <= today)
+    .map(item => item.actividad));
   const matches = events.filter(event =>
+    (!activityId || event.id === activityId) &&
     (!select.value || event.filial === select.value) &&
     (!from || event.fecha >= from) && (!to || event.fecha <= to) &&
     (!nearby || (Number.isFinite(event.lat) && Number.isFinite(event.lon) &&
       distance(position.lat, position.lon, event.lat, event.lon) <= 100)));
   const upcoming = matches.filter(event => event.fecha >= today);
   const past = matches.filter(event => event.fecha < today).reverse();
-  $('agenda').replaceChildren(...upcoming.map(event => eventCard(event, true)));
-  $('agenda-historial').replaceChildren(...past.map(event => eventCard(event)));
+  $('agenda').replaceChildren(...upcoming.map(event => eventCard(event, true, publishedNoticeIds.has(event.id))));
+  $('agenda-historial').replaceChildren(...past.map(event => eventCard(event, false, publishedNoticeIds.has(event.id))));
   $('agenda-vacio').textContent = events.some(event => event.fecha >= today)
     ? 'No hay próximas actividades para esos filtros.'
     : 'Por ahora no hay próximas actividades confirmadas.';
   $('agenda-vacio').hidden = upcoming.length > 0;
   $('agenda-historial-vacio').hidden = past.length > 0;
+}
+if (activityId && events.some(event => event.id === activityId && event.fecha <
+  new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }))) {
+  $('historial').open = true;
 }
 ['agenda-filial','agenda-desde','agenda-hasta'].forEach(id=>$(id).addEventListener('change',render));
 $('agenda-cerca').addEventListener('click',()=>{if(!navigator.geolocation){$('agenda-ubicacion').textContent='Este navegador no ofrece ubicación.';return}if(!events.some(e=>Number.isFinite(e.lat)&&Number.isFinite(e.lon))){$('agenda-ubicacion').textContent='Aún no hay actividades con ubicación verificada para calcular la distancia.';return}navigator.geolocation.getCurrentPosition(p=>{position={lat:p.coords.latitude,lon:p.coords.longitude};nearby=true;$('agenda-todas').hidden=false;$('agenda-ubicacion').textContent='Mostrando actividades a hasta 100 km de tu ubicación.';render()},()=>{$('agenda-ubicacion').textContent='No se pudo obtener tu ubicación. Podés seguir filtrando por filial.'},{enableHighAccuracy:false,timeout:10000})});
