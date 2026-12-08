@@ -1,7 +1,7 @@
-const CACHE_NAME='conectados-a-cristo-v85';
+const CACHE_NAME='conectados-a-cristo-v86';
 const BIBLE_CACHE='conectados-a-cristo-biblia';
 const BIBLE_URL=new URL('datos/biblia-rv1960.json?v=23', self.location.href).href;
-const CORE_ASSETS=['./','index.html','app.html','manifest.json?v=2','css/app.css?v=33','css/home-cards.css?v=5','css/home-button-effects.css?v=1','js/home-button-effects.js?v=1','css/audio-shell.css?v=44','js/audio-shell.js?v=47','js/app-shell.js?v=43','js/meditaciones-data.js?v=32','js/i18n-data.js','js/alabanzas-data.js?v=1','js/radio-mse-player.js?v=1'];
+const CORE_ASSETS=['./','index.html','app.html','manifest.json?v=2','css/app.css?v=33','css/home-cards.css?v=6','css/home-button-effects.css?v=1','js/home-button-effects.js?v=1','css/audio-shell.css?v=44','js/audio-shell.js?v=47','js/app-shell.js?v=43','js/meditaciones-data.js?v=32','js/i18n-data.js','js/alabanzas-data.js?v=1','js/radio-mse-player.js?v=1'];
 const STATIC_ASSETS=[
   './','index.html','home.html','app.html','manifest.json','manifest.json?v=2','css/app.css?v=31','css/app.css?v=33','css/hero-bible.css?v=2','css/radio-compact.css?v=1','css/site-menu.css?v=41','css/theme.css','css/audio-shell.css?v=44','js/app-shell.js?v=42','js/app-shell.js?v=43','js/audio-shell.js?v=47','js/radio-mse-player.js?v=1','js/i18n-data.js','reproductor.html','js/home.js?v=2',
   'palabra.html','css/palabra.css','js/palabra.js?v=2','alabanzas.html','alabanza.html','css/alabanza.css','js/alabanzas-data.js?v=1','js/alabanzas-i18n.js?v=1','js/alabanzas.js?v=44','js/alabanza.js?v=44','js/playlist.js?v=44',

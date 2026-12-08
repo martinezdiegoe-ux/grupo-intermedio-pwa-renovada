@@ -144,7 +144,7 @@
       'Tocá reproducir para comenzar.': 'Натисніть відтворення, щоб почати.',
       'Conocé al Grupo Intermedio': 'Познайомтеся з Grupo Intermedio',
       '01 / CAMINEMOS JUNTOS': '01 / ХОДІМО РАЗОМ',
-      'Cronograma': 'Розклад', 'Estudios bíblicos': 'Біблійні заняття',
+      'Cronograma': 'Розклад', 'Recursos bíblicos': 'Біблійні ресурси',
       'Filial': 'Філія', 'Meditar': 'Роздуми', 'Meditación': 'Роздуми',
       'Menú principal': 'Головне меню',
       'Modo': 'Режим', 'Claro': 'Світлий', 'Oscuro': 'Темний',
